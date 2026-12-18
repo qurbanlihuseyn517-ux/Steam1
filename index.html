@@ -1,0 +1,224 @@
+<title>STEAM Azərbaycan</title>
+<meta name="claude:search" content="Azərbaycanda keçirilən STEAM dərsləri haqqında animasiyalı tanıtım saytı. Hissəciklərdən yığılan STEAM yazısı, beş sahənin interaktiv izahı, rəqəmlər, dərsin gedişi və STEAM mərkəzlərinin şəhərləri var. STEAM education landing page for Azerbaijan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* layout: particle hero -> 5-field switchboard -> numbers -> lesson steps -> city constellation; single dark look */
+:root{color-scheme:dark;--bg:#060a1a;--panel:#0d1430;--fg:#eef3ff;--mut:#9aa8cc;--line:#ffffff1a;--c:#00b5e2;--s:#22d3ee;--t:#60a5fa;--e:#f59e0b;--a:#f43f7e;--m:#34d399;--red:#ef3340;--green:#509e2f;
+--d:"Unbounded",system-ui,sans-serif;--b:"Manrope",system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:500 16px/1.65 var(--b);overflow-x:hidden}
+.w{max-width:1120px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,4vw,42px);font-weight:800}
+p{margin:0}
+.flag{height:4px;background:linear-gradient(90deg,var(--c) 33.3%,var(--red) 33.3% 66.6%,var(--green) 66.6%)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-block:18px}
+nav b{font:800 14px var(--d)}
+nav div{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;font-size:14px}nav a:hover{color:var(--fg)}
+.hero{text-align:left;padding-block:10px 56px}
+#cv{display:block;width:100%;height:clamp(150px,30vw,330px);touch-action:pan-y}
+.hero h1{font-size:clamp(28px,5vw,56px);font-weight:800;max-width:19ch}
+.hero h1 span{background:linear-gradient(90deg,var(--s),var(--a),var(--e),var(--s));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:300%}}
+.hero p{color:var(--mut);max-width:58ch;margin-top:18px;font-size:18px}
+.btn{display:inline-block;margin-top:26px;padding:13px 26px;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 40px #22d3ee66}
+section{padding-block:64px;scroll-margin-top:12px}
+.sub{color:var(--mut);margin-top:12px;max-width:60ch}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:32px}
+.tab{--k:var(--s);min-width:0;aspect-ratio:1;max-width:100%;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--k);font:800 clamp(26px,6vw,64px) var(--d);cursor:pointer;transition:.3s}
+.tab:hover{transform:translateY(-6px)}
+.tab[aria-selected=true]{background:var(--k);color:var(--bg);box-shadow:0 0 50px -8px var(--k)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.info{--k:var(--s);margin-top:16px;padding:28px;border-radius:22px;background:var(--panel);border:1px solid var(--line);display:grid;gap:10px;min-height:170px}
+.info small{color:var(--k);letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.info h3{font-size:clamp(20px,3vw,30px)}
+.info p{color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:26px;overflow:hidden;margin-top:32px}
+.nums div{background:var(--bg);padding:30px 18px;min-width:0}
+.nums b{display:block;font:800 clamp(27px,6.5vw,72px)/1.1 var(--d);font-variant-numeric:tabular-nums}
+.nums span{color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:32px;counter-reset:n}
+.steps div{counter-increment:n;border-top:2px solid var(--line);padding-top:16px;min-width:0;transition:border-color .3s}
+.steps div:hover{border-color:var(--e)}
+.steps div:before{content:counter(n,decimal-leading-zero);font:500 13px var(--d);color:var(--e)}
+.steps h3{font-size:16px;font-weight:500;margin-block:8px}
+.steps p{color:var(--mut);font-size:14px}
+.ex{margin-top:28px;padding:22px 24px;background:var(--panel);border-radius:20px;border:1px solid var(--line);color:var(--mut)}
+.ex b{color:var(--fg)}
+.tl{display:grid;gap:0;margin-top:30px}
+.tl div{display:grid;grid-template-columns:130px 1fr;gap:18px;padding-block:18px;border-top:1px solid var(--line)}
+.tl b{font:500 15px var(--d);color:var(--s)}
+.tl p{color:var(--mut);min-width:0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+.cards div{padding:22px;border-radius:20px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.cards h3{font-size:17px;font-weight:500;margin-bottom:8px}
+.cards p,.faq p{color:var(--mut)}
+.faq{display:grid;gap:10px;margin-top:30px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin-top:10px}
+.form{display:grid;gap:10px}
+.qa input,.qa textarea{box-sizing:border-box;width:100%;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:500 16px var(--b)}
+.qa textarea{resize:vertical;min-height:88px}
+.qa input:focus,.qa textarea:focus{outline:2px solid var(--s);border-color:transparent}
+.qa button{justify-self:start;border:0;border-radius:99px;padding:11px 22px;background:var(--fg);color:var(--bg);font:700 15px var(--b);cursor:pointer}
+.qa button:disabled{opacity:.45;cursor:default}
+.qa .del{background:none;color:var(--a);padding:4px 0;font-size:13px}
+#ask{margin-top:30px;padding:22px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+#st{color:var(--mut);margin-top:16px}
+#list{display:grid;gap:14px;margin-top:16px}
+.q{padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--panel);display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+.q small{color:var(--mut)}
+.ans{border-left:2px solid var(--line);padding-left:14px;display:grid;gap:3px}
+.q summary{cursor:pointer;color:var(--s);font-weight:700}
+.q details .form{margin-top:12px}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.tl div{grid-template-columns:1fr;gap:6px}}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.cities span{padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--panel);transition:.3s}
+.cities span:hover{border-color:var(--s);box-shadow:0 0 24px #22d3ee55;transform:scale(1.08)}
+.cities span:before{content:"✦";color:var(--s);margin-right:8px}
+footer{border-top:1px solid var(--line);padding-block:30px 46px;color:var(--mut);font-size:13px}
+footer a{color:var(--fg)}
+@media(max-width:780px){.steps{grid-template-columns:1fr}.tabs{gap:6px}.tab{border-radius:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<div class="flag"></div>
+<div class="w">
+<nav><b>STEAM · AZ</b><div><a href="#saheler">Sahələr</a><a href="#reqemler">Rəqəmlər</a><a href="#ders">Dərs</a><a href="#merkezler">Mərkəzlər</a><a href="#melumat">Məlumat</a><a href="#sual">Sual-cavab</a></div></nav>
+<header class="hero">
+<canvas id="cv" aria-label="STEAM"></canvas>
+<h1>Gələcək Azərbaycanın <span>sinif otaqlarında</span> qurulur</h1>
+<p>Burada şagird düsturu əzbərləmir. O, robot yığır, kod yazır, körpü qurur və öz ixtirasını sınaqdan keçirir. 2019-cu ildə başlayan “STEAM Azərbaycan” bu gün yüz minlərlə uşağın dərsidir.</p>
+<a class="btn" href="#saheler">Kəşf et ↓</a>
+</header>
+<section id="saheler">
+<h2>Beş hərf, bir dünya</h2>
+<p class="sub">Hərfə toxun və o sahədə nə öyrənildiyini gör.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="info" id="info" aria-live="polite"></div>
+</section>
+<section id="reqemler">
+<h2>Rəqəmlərlə</h2>
+<p class="sub">İlk ildəki 41 məktəbdən 2026–2027-ci tədris ilində 563 məktəbə.</p>
+<div class="nums">
+<div><b data-n="563">563</b><span>məktəb</span></div>
+<div><b data-n="312197">312 197</b><span>şagird</span></div>
+<div><b data-n="21">21</b><span>STEAM mərkəzi</span></div>
+<div><b>III–IX</b><span>siniflərdə tədris</span></div>
+</div>
+</section>
+<section id="ders">
+<h2>Bir STEAM dərsi necə keçir?</h2>
+<div class="steps">
+<div><h3>Sual</h3><p>Real həyatdan bir problem qoyulur.</p></div>
+<div><h3>Fikir</h3><p>Komandalar həll yollarını düşünür.</p></div>
+<div><h3>Dizayn</h3><p>Eskiz çəkilir, material seçilir.</p></div>
+<div><h3>Qur və sına</h3><p>Prototip yığılır, səhvlər tapılır.</p></div>
+<div><h3>Təqdim et</h3><p>Şagirdlər işlərini sinfə göstərir.</p></div>
+</div>
+<p class="ex"><b>Nümunə: “Ağıllı suvarma”.</b> Abşeronda yay quraqdır. Şagirdlər torpağın nəmliyini ölçən sensoru Arduino-ya qoşur (T), bitkinin su ehtiyacını araşdırır (S), nasos sistemi qurur (E), su sərfini hesablayır (M) və dibçəyin dizaynını hazırlayır (A).</p>
+</section>
+<section id="merkezler">
+<h2>Qubadan Lənkərana, Qaxdan Şuşaya</h2>
+<p class="sub">STEAM mərkəzlərinin fəaliyyət göstərdiyi şəhər və rayonlardan bəziləri. Layihənin təcrübəsi Bişkek və Daşkəndə də ixrac olunub.</p>
+<div class="cities" id="cities"></div>
+</section>
+<section id="melumat">
+<h2>Layihənin yolu</h2>
+<div class="tl">
+<div><b>2019</b><p>“STEAM Azərbaycan” başlayır. İlk tədris ilində təxminən 41 məktəb və 6 000 şagird.</p></div>
+<div><b>2025</b><p>400-dən çox məktəb, 300 mindən çox şagird və ölkə üzrə 21 STEAM mərkəzi.</p></div>
+<div><b>2025–2026</b><p>Layihə III siniflərdə də tətbiq olunmağa başlayır və III–IX sinifləri əhatə edir.</p></div>
+<div><b>2026–2027</b><p>Məktəblərin sayı 407-dən 563-ə, şagirdlərin sayı 303 403-dən 312 197-yə çatır.</p></div>
+</div>
+</section>
+<section>
+<h2>Şagird nə qazanır?</h2>
+<div class="cards">
+<div><h3>Tənqidi düşüncə</h3><p>Hazır cavabı qəbul etmir, sual verir, yoxlayır və sübut axtarır.</p></div>
+<div><h3>Yaradıcılıq</h3><p>Bir problemə bir neçə fərqli həll tapmağı öyrənir.</p></div>
+<div><h3>Komanda işi və ünsiyyət</h3><p>Rol bölüşür, başqasını dinləyir, öz işini auditoriya qarşısında təqdim edir.</p></div>
+<div><h3>Gələcəyin peşələri</h3><p>Proqramçı, mühəndis, robototexnik, dizayner, alim kimi peşələrlə erkən tanış olur.</p></div>
+</div>
+</section>
+<section>
+<h2>Tez-tez verilən suallar</h2>
+<div class="faq">
+<details><summary>STEAM ilə STEM arasında fərq nədir?</summary><p>STEM elm, texnologiya, mühəndislik və riyaziyyatdır. STEAM bunlara A, yəni incəsənəti (Arts) əlavə edir.</p></details>
+<details><summary>Hansı siniflərdə keçirilir?</summary><p>Layihəyə qoşulan məktəblərdə III–IX siniflərdə.</p></details>
+<details><summary>Hansı proqramlar var?</summary><p>Erkən yaşdan proqramlaşdırıla bilən sistemlər, birplatalı mikrokontroller ilə kodlaşdırma, Arduino, mühəndislik istiqamətləri (elektrik, kimya, sənaye, gen mühəndisliyi) və s.</p></details>
+<details><summary>STEAM mərkəzinə necə yazılmaq olar?</summary><p>Qəbul elanları və qeydiyyat üçün rəsmi sayta baxın: <a href="https://www.steam.edu.az" style="color:var(--fg)">steam.edu.az</a>. Məktəbinizin rəhbərliyindən də soruşa bilərsiniz.</p></details>
+<details><summary>Proqramlaşdırmanı bilmək lazımdır?</summary><p>Xeyr. Dərslər yaşa uyğun qurulur və kodlaşdırma dərs prosesində öyrədilir.</p></details>
+</div>
+</section>
+<section id="sual" class="qa">
+<h2>Sual ver, cavab yaz</h2>
+<p class="sub">Şagird, valideyn və ya müəllimsən? Sualını yaz və ya başqalarına cavab ver. Yazdığını adınla birlikdə bu sayta girənlər görəcək.</p>
+<form id="ask" class="form">
+<input id="qname" maxlength="40" placeholder="Adın (istəyə görə)" aria-label="Adın">
+<textarea id="qtext" maxlength="800" placeholder="Sualını bura yaz…" aria-label="Sualın" required></textarea>
+<button disabled>Sualı göndər</button>
+</form>
+<p id="st" role="status">Suallar yüklənir…</p>
+<div id="list"></div>
+</section>
+<footer>Mənbələr: <a href="https://edu.gov.az/az/programmes/steam-layihesi">Elm və Təhsil Nazirliyi</a> · <a href="https://special.azertag.az/az/xeber/4412220">AZƏRTAC (2026–2027 göstəriciləri)</a> · <a href="https://muallim.edu.az/iqrar-nezerov-ilk-prioritetlerden-biri-tehsilin-ixraci-olub">Azərbaycan müəllimi</a><br>Bu, məlumat xarakterli saytdır və layihənin rəsmi səhifəsi deyil. Rəsmi sayt: <a href="https://www.steam.edu.az">steam.edu.az</a></footer>
+</div>
+<script>
+const F=[["S","Science","Elm","Təcrübələr, müşahidə, təbiətin sirləri. “Niyə?” sualı buradan başlayır.","#22d3ee"],
+["T","Technology","Texnologiya","Kodlaşdırma, mikrokontrollerlər, Arduino, proqramlaşdırıla bilən sistemlər.","#60a5fa"],
+["E","Engineering","Mühəndislik","Elektrik, kimya, sənaye və gen mühəndisliyi. İdeya işləyən qurğuya çevrilir.","#f59e0b"],
+["A","Arts","İncəsənət","Dizayn, təsəvvür, estetika. İxtira həm işləməli, həm də gözəl olmalıdır.","#f43f7e"],
+["M","Mathematics","Riyaziyyat","Ölçmə, hesablama, məntiq. Hər layihənin görünməyən skeleti.","#34d399"]];
+const tabs=document.getElementById('tabs'),info=document.getElementById('info');
+function pick(i){const f=F[i];[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i==j));info.style.setProperty('--k',f[4]);info.innerHTML=`<small>${f[1]}</small><h3>${f[2]}</h3><p>${f[3]}</p>`}
+F.forEach((f,i)=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=f[0];b.setAttribute('aria-label',f[2]);b.style.setProperty('--k',f[4]);b.onclick=()=>pick(i);tabs.append(b)});pick(0);
+document.getElementById('cities').innerHTML="Bakı,Gəncə,Sumqayıt,Xırdalan,Şuşa,Quba,İsmayıllı,Ağdaş,Bərdə,Tovuz,Şəmkir,Zaqatala,Qax,Sabirabad,Şirvan,Lənkəran,Mingəçevir".split(',').map(c=>`<span>${c}</span>`).join('');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=+e.target.dataset.n,t0=performance.now();(function k(t){const p=Math.min(1,(t-t0)/1800);e.target.textContent=Math.round(n*(1-Math.pow(1-p,4))).toLocaleString('ru');if(p<1)requestAnimationFrame(k)})(t0)}),{threshold:.6});document.querySelectorAll('[data-n]').forEach(x=>io.observe(x))}
+const cv=document.getElementById('cv'),g=cv.getContext('2d');let P=[],W,H,mx=-999,my=-999;
+function build(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;
+const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d',{willReadFrequently:true});
+let s=H*.82;c.font=`800 ${s}px Unbounded,sans-serif`;s*=Math.min(1,W*.97/c.measureText('STEAM').width);c.font=`800 ${s}px Unbounded,sans-serif`;c.textBaseline='middle';c.textAlign='center';c.fillText('STEAM',W/2,H/2);
+const d=c.getImageData(0,0,W,H).data,st=W<600?4:6;P=[];
+for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st)if(d[(y*W+x)*4+3]>128)P.push({hx:x,hy:y,x:calm?x:Math.random()*W,y:calm?y:Math.random()*H,vx:0,vy:0,c:F[Math.min(4,Math.floor(x/W*5))][4],z:st*.34});
+g.setTransform(r,0,0,r,0,0)}
+function draw(){g.clearRect(0,0,W,H);for(const p of P){if(!calm){const dx=p.x-mx,dy=p.y-my,q=dx*dx+dy*dy;if(q<6400){const f=(6400-q)/6400*3,l=Math.sqrt(q)||1;p.vx+=dx/l*f;p.vy+=dy/l*f}p.vx=(p.vx+(p.hx-p.x)*.025)*.88;p.vy=(p.vy+(p.hy-p.y)*.025)*.88;p.x+=p.vx;p.y+=p.vy}g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.z,0,7);g.fill()}requestAnimationFrame(draw)}
+cv.onpointermove=cv.onpointerdown=e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top};
+cv.onpointerleave=cv.onpointerup=cv.onpointercancel=()=>{mx=my=-999};
+build();draw();document.fonts&&document.fonts.load('800 100px Unbounded').then(build);
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;build()}});
+(async()=>{
+const $=i=>document.getElementById(i),st=$('st'),list=$('list'),btn=$('ask').querySelector('button');
+const t=setTimeout(()=>st.textContent='Sual-cavab hələ yüklənmədi. Hesabına daxil olduğunu yoxla.',10000);
+const db=await claude.use('db');
+if(!db){clearTimeout(t);st.textContent='Sual yazmaq üçün hesabına daxil olmalısan və saytın sahibi sənə icazə verməlidir.';return}
+const user=await claude.use('user'),boss=user?await user.canEdit():false;
+btn.disabled=false;
+const fail=()=>st.textContent='Göndərilmədi. Yazmaq icazən olmaya bilər (saytın sahibindən istə) və ya internetdə problem var.';
+const nodes=new Map();let ans=[];
+const el=(tag,txt,c)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+const meta=d=>(String(d.name||'Anonim'))+' · '+new Date(Number(d.at)||0).toLocaleDateString('ru');
+function del(path){const b=el('button','Sil','del');b.type='button';b.onclick=async()=>{if(b.dataset.ok){try{await db.doc(path).delete()}catch(e){fail()}}else{b.dataset.ok=1;b.textContent='Əminsən? Bir də bas'}};return b}
+function paint(){for(const [id,n] of nodes){n.box.replaceChildren(...ans.filter(a=>a.d.q===id).sort((a,b)=>a.d.at-b.d.at).map(a=>{const e=el('div',null,'ans');e.append(el('small',meta(a.d)),el('div',String(a.d.text||'')));if(boss)e.append(del('answers/'+a.id));return e}))}}
+function make(id,d){const n=el('article',null,'q'),box=el('div');box.style.cssText='display:grid;gap:12px';
+n.append(el('small',meta(d)),el('b',String(d.text||'')),box);
+const dt=el('details'),f=el('form',null,'form'),nm=el('input'),tx=el('textarea'),b=el('button','Cavabı göndər');
+nm.id='an-'+id;tx.id='at-'+id;nm.placeholder='Adın (istəyə görə)';nm.maxLength=40;tx.placeholder='Cavabın…';tx.maxLength=800;tx.required=true;
+f.append(nm,tx,b);dt.append(el('summary','Cavab yaz'),f);n.append(dt);
+f.onsubmit=async e=>{e.preventDefault();const v=tx.value.trim();if(!v||b.disabled)return;b.disabled=true;try{await db.collection('answers').doc(crypto.randomUUID()).set({q:id,text:v,name:nm.value.trim(),at:Date.now()});tx.value='';dt.open=false;st.textContent=''}catch(x){fail()}b.disabled=false};
+if(boss)n.append(del('questions/'+id));
+return{n,box,at:d.at}}
+const err=()=>{clearTimeout(t);st.textContent='Sualları yükləmək alınmadı.'};
+db.collection('questions').onSnapshot(s=>{clearTimeout(t);const ids=new Set();
+[...s.docs].sort((a,b)=>a.data().at-b.data().at).forEach(x=>{ids.add(x.id);if(!nodes.has(x.id)){const m=make(x.id,x.data());nodes.set(x.id,m);list.prepend(m.n)}});
+for(const [id,m] of nodes)if(!ids.has(id)){m.n.remove();nodes.delete(id)}
+st.textContent=ids.size?'':'Hələ sual yoxdur. İlk sualı sən ver.';paint()},err);
+db.collection('answers').onSnapshot(s=>{ans=s.docs.map(x=>({id:x.id,d:x.data()}));paint()},err);
+$('ask').onsubmit=async e=>{e.preventDefault();const v=$('qtext').value.trim();if(!v||btn.disabled)return;btn.disabled=true;
+try{await db.collection('questions').doc(crypto.randomUUID()).set({text:v,name:$('qname').value.trim(),at:Date.now()});$('qtext').value=''}catch(x){fail()}btn.disabled=false};
+})();
+</script>
